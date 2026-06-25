@@ -1,0 +1,11 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/detect-concept/route.js")
+R.c("server/chunks/_0x4z8_q._.js")
+R.c("server/chunks/node_modules_next_0en-0a2._.js")
+R.c("server/chunks/node_modules_zod_0g8wtlq._.js")
+R.c("server/chunks/node_modules_ai_dist_index_mjs_1f6ukzh._.js")
+R.c("server/chunks/node_modules_@ai-sdk_anthropic_dist_index_mjs_0di4p-8._.js")
+R.c("server/chunks/node_modules_17dr2zy._.js")
+R.c("server/chunks/[root-of-the-server]__1sfjupi._.js")
+R.c("server/chunks/_next-internal_server_app_api_detect-concept_route_actions_0qxtma5.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/detect-concept/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/detect-concept/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

@@ -1,0 +1,13 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/chat/route.js")
+R.c("server/chunks/_1ey515b._.js")
+R.c("server/chunks/node_modules_next_1jtv0kg._.js")
+R.c("server/chunks/node_modules_zod_0g8wtlq._.js")
+R.c("server/chunks/node_modules_ai_dist_index_mjs_1f6ukzh._.js")
+R.c("server/chunks/node_modules_@ai-sdk_anthropic_dist_index_mjs_0di4p-8._.js")
+R.c("server/chunks/node_modules_@supabase_postgrest-js_dist_index_mjs_1feib7u._.js")
+R.c("server/chunks/node_modules_@supabase_auth-js_dist_module_00x2u05._.js")
+R.c("server/chunks/node_modules_1r40hc-._.js")
+R.c("server/chunks/[root-of-the-server]__04yqndi._.js")
+R.c("server/chunks/_next-internal_server_app_api_chat_route_actions_1d_pld-.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/chat/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/chat/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

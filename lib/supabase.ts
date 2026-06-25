@@ -10,5 +10,5 @@ if (!supabaseUrl || !supabaseAnonKey) {
 }
 
 export function createClient(): SupabaseClient {
-  return createSupabaseClient(supabaseUrl, supabaseAnonKey);
+  return createSupabaseClient(supabaseUrl as string, supabaseAnonKey as string);
 }

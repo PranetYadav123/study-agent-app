@@ -29,46 +29,57 @@ export async function POST(request: Request) {
     const subject = String(body?.subject ?? '').trim();
     const concept = String(body?.concept ?? '').trim();
 
-    if (!userMessage || !subject || !concept) {
+    if (!userMessage) {
       return NextResponse.json(
-        {
-          error: 'Missing required body properties: userMessage, subject, concept.',
-        },
+        { error: 'Missing required body property: userMessage.' },
         { status: 400 }
       );
     }
 
-    const supabase = createClient();
-    const { data, error } = await supabase
-      .from<ConceptRow>('concepts')
-      .select('mastery_level,weak_areas,strong_areas,description')
-      .eq('subject', subject)
-      .eq('concept', concept)
-      .limit(1)
-      .maybeSingle();
+    let masteryLevel = 'basic';
+    let weakAreas: string | undefined;
+    let strongAreas: string | undefined;
+    let description: string | undefined;
 
-    if (error) {
-      console.error('Supabase query error', error);
-      return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
+    if (subject && concept) {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase
+          .from('concepts')
+          .select('mastery_level,weak_areas,strong_areas,description')
+          .eq('subject', subject)
+          .eq('concept', concept)
+          .limit(1)
+          .maybeSingle();
+
+        if (error) {
+          console.error('Supabase query error', error);
+        } else if (data) {
+          masteryLevel = String(data.mastery_level ?? 'basic').toLowerCase();
+          weakAreas = formatAreas(data.weak_areas);
+          strongAreas = formatAreas(data.strong_areas);
+          description = data.description ?? undefined;
+        }
+      } catch (databaseError) {
+        console.error('Supabase connection error', databaseError);
+      }
     }
 
-    const masteryLevel = data?.mastery_level?.toLowerCase() ?? 'basic';
     const effectiveMastery = ['advanced', 'intermediate', 'basic'].includes(masteryLevel)
       ? masteryLevel
       : 'basic';
 
-    const weakAreas = formatAreas(data?.weak_areas);
-    const strongAreas = formatAreas(data?.strong_areas);
+    const promptParts = ['You are a knowledgeable study coach helping a student.'];
+    if (subject && concept) {
+      promptParts.push(`The student is asking about the concept: ${concept} in ${subject}.`);
+    } else {
+      promptParts.push('The student asked a study question. Provide a helpful, easy-to-understand answer.');
+    }
+    promptParts.push(`Use the following mastery level as a guide: ${effectiveMastery}.`);
+    promptParts.push('Provide a clear explanation, helpful examples, and concise guidance that matches the student’s current level of understanding.');
 
-    const promptParts = [
-      `You are a knowledgeable study coach helping a student with ${subject}.`,
-      `The student is asking about the concept: ${concept}.`,
-      `Use the following mastery level as a guide: ${effectiveMastery}.`,
-      'Provide a clear explanation, helpful examples, and concise guidance that matches the student’s current level of understanding.',
-    ];
-
-    if (data?.description) {
-      promptParts.push(`Concept details: ${data.description}`);
+    if (description) {
+      promptParts.push(`Concept details: ${description}`);
     }
 
     if (weakAreas) {
@@ -85,7 +96,7 @@ export async function POST(request: Request) {
     const prompt = promptParts.filter(Boolean).join('\n');
 
     const result = streamText({
-      model: anthropic('claude-sonnet-4-20250514'),
+      model: anthropic('claude-opus-4-1-20250805'),
       prompt,
       onError({ error: streamError }) {
         console.error('Anthropic stream error', streamError);
